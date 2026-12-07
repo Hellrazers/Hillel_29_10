@@ -82,7 +82,7 @@ adventurers_guild = {
         "portal": "Closed for Repairs",
     },
 }
-
+print()
 
 # ---------------------------------------------------------------------------
 # Рівень "Новачок" (доступ по ключах)
@@ -99,9 +99,21 @@ adventurers_guild = {
 # Рівень "Мідл" (цикли та фільтрація)
 # ---------------------------------------------------------------------------
 # 6. Вивести ім'я та рівень (level) кожного шукача пригод.
+for value in adventurers_guild.get('adventurers'):
+    print(f'{value['name']} : level: {value['level']}')
 # 7. Порахувати загальний запас золота (gold_reserve) всіх відділень:
+gold_reserverd = 0
+
+for value in adventurers_guild['branches'].values():
+    gold_reserverd += value.get('gold_reserve')
+    print(gold_reserverd)
 #    а) через цикл for з лічильником;
 #    б) одним рядком через sum().
+gold_reserverd = 0
+list_comp = [value.get('gold_reserve') for value in adventurers_guild['branches'].values()]
+print(list_comp)
+gold_reserverd = sum(list_comp)
+print(gold_reserverd)
 # 8. Вивести ID усіх ветеранів (is_veteran: True).
 #    Для не-ветеранів вивести: "Шукач A-10X ще не ветеран".
 # 9. Порахувати, скільки шукачів пригод мають "Healing Potion" в інвентарі.
@@ -113,6 +125,10 @@ adventurers_guild = {
 # ---------------------------------------------------------------------------
 # 11. Для кожного шукача порахувати загальну кількість виконаних квестів
 #     (сума значень quests_completed) і вивести "ім'я: N квестів".
+for value in adventurers_guild.get('adventurers'):
+    print(f'{value['name']}:{len(value['quests_completed'])}')
+
+
 # 12. Знайти шукача з найвищим рівнем (підказка: max(..., key=...)).
 # 13. Через dict comprehension створити словник {id: name} для всіх шукачів.
 # 14. Згрупувати імена шукачів за відділенням:
