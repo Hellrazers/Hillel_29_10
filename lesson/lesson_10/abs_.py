@@ -1,5 +1,14 @@
 from abc import ABC, abstractmethod
 
+def sc_fn(first: int | float, second: str) -> str:
+    '''
+    ми вводимо 2 параметри і множимо стр на інт
+    :param first: якись стр паметр...
+    :param second: якись int паметр...
+    :return: result of pow this action
+    '''
+    value_ = f'{first} world' * second
+    return value_
 
 class DB(ABC):
 
