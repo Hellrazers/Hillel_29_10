@@ -1,7 +1,7 @@
 import unittest
 import assertpy
 from assertpy import assert_that
-
+from faker import Faker
 
 
 SOME_VALUE = 5

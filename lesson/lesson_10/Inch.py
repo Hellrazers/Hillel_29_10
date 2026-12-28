@@ -1,3 +1,6 @@
+# __all__ = ['Cat', 'Dog', "CatDog"]
+
+
 class Animal:
     def __init__(self, name, color, new_v):
         self.name = name
@@ -32,7 +35,7 @@ class CatDog(Cat, Dog):
         Dog.__init__(self, name, color, is_alive, new_v)
         self.is_cat_dog = is_cat_dog
 
-
+print(dir(CatDog))
 #
 # cat_1 = Cat("cat", color="red", has_tail=True)
 # dog_1 = Dog("dog", color="blue", is_alive=True)
